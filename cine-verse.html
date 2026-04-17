@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine Verse - Your Ultimate Film Destination</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid red;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: red;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: red;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff6b6b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #0f3460;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #1a4b8c;
+            transform: translateY(-2px);
+        }
+
+        .search-section {
+            padding: 40px 0;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid red;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 16px;
+        }
+
+        .search-input::placeholder {
+            color: #888;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid red;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: red;
+            transform: translateY(-2px);
+        }
+
+        .films-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .film-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .film-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.3);
+            border-color: red;
+        }
+
+        .film-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .film-info {
+            padding: 15px;
+        }
+
+        .film-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .film-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .film-category {
+            background: red;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+        }
+
+        .film-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .film-rating span {
+            color: #ffd700;
+        }
+
+        .no-films {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .no-films h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 2px solid red;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: red;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: #ff6b6b;
+        }
+
+        .modal-header {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 60px 30px 30px;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .modal-details {
+            padding: 30px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-item label {
+            color: red;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .detail-item span {
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .detail-description {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .detail-description h4 {
+            color: red;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .quality-section {
+            margin-bottom: 30px;
+        }
+
+        .quality-section h4 {
+            color: red;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .quality-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quality-btn {
+            padding: 10px 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid red;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .quality-btn:hover, .quality-btn.active {
+            background: red;
+            transform: translateY(-2px);
+        }
+
+        .quality-btn.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            border-color: #666;
+        }
+
+        .download-links {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .download-links.active {
+            display: block;
+        }
+
+        .download-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .download-link:hover {
+            background: red;
+            transform: translateX(5px);
+        }
+
+        .download-link-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .download-link-arrow {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .download-link:hover .download-link-arrow {
+            transform: translateX(5px);
+        }
+
+        .comments-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+        }
+
+        .comments-section h4 {
+            color: red;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid red;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 14px;
+        }
+
+        .comment-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .comment-submit {
+            padding: 12px 25px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .comment-submit:hover {
+            background: #ff6b6b;
+        }
+
+        .comments-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 3px solid red;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: red;
+            font-size: 14px;
+        }
+
+        .comment-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .comment-text {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .no-comments {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px 0;
+            margin-top: 60px;
+            text-align: center;
+            color: #888;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: red;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8em;
+            }
+
+            .films-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .film-poster {
+                height: 220px;
+            }
+
+            .modal-content {
+                max-height: 95vh;
+            }
+
+            .modal-header {
+                height: 250px;
+            }
+
+            .modal-title {
+                font-size: 24px;
+            }
+
+            .categories {
+                gap: 8px;
+            }
+
+            .category-btn, .quality-btn {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .quality-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav">
+            <a href="#" class="logo">Cine<span>Verse</span></a>
+            <div class="user-actions">
+                <a href="cine-verse-admin.html" class="btn btn-primary">Admin Panel</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section container">
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search films, TV series, anime...">
+            <button class="btn btn-primary" onclick="searchFilms()">Search</button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="container categories">
+        <button class="category-btn active" onclick="filterByCategory('all')">All</button>
+        <button class="category-btn" onclick="filterByCategory('films')">Films</button>
+        <button class="category-btn" onclick="filterByCategory('tvseries')">TV Series</button>
+        <button class="category-btn" onclick="filterByCategory('anime')">Anime</button>
+        
+       <button class="category-btn" onclick="filterByCategory('cartoons')">Cartoons</button>
+        
+        <button class="category-btn" onclick="filterByCategory('sinhala-dub')">Sinhala Dub Films</button>
+        
+        <button class="category-btn" onclick="filterByCategory('sinhala-sub')">Sinhala Sub Cartoons</button>
+    </div>
+
+    <!-- Films Grid -->
+    <main class="container">
+        <div class="films-grid" id="filmsGrid">
+            <div class="no-films">
+                <h3>No films available</h3>
+                <p>Admin hasn't added any films yet.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Cine Verse. All rights reserved.</p>
+            <p>Made with Anuhas for movie lovers.</p>
+        </div>
+    </footer>
+
+    <!-- Film Detail Modal -->
+    <div class="modal" id="filmModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <img class="modal-poster" id="modalPoster" src="" alt="Film Poster">
+                <div class="modal-overlay">
+                    <h2 class="modal-title" id="modalTitle">Film Title</h2>
+                </div>
+            </div>
+            <div class="modal-details">
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <label>Year:</label>
+                        <span id="modalYear">2024</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Category:</label>
+                        <span id="modalCategory">Films</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Rating:</label>
+                        <span id="modalRating">8.5/10</span>
+                    </div>
+                    <div class="detail-item" id="imdbLinkContainer" style="display: none;">
+                        <label>IMDB:</label>
+                        <a href="#" target="_blank" id="modalIMDB" style="color: red;">View</a>
+                    </div>
+                </div>
+
+                <div class="detail-description">
+                    <h4>Plot</h4>
+                    <p id="modalDescription">Film description goes here...</p>
+                </div>
+
+                <div class="detail-description" id="modalCastContainer">
+                    <h4>Cast</h4>
+                    <p id="modalCast">Cast information goes here...</p>
+                </div>
+
+                <div class="quality-section">
+                    <h4>Select Quality</h4>
+                    <div class="quality-buttons" id="qualityButtons">
+                        <button class="quality-btn" onclick="selectQuality('360p')">360p</button>
+                        <button class="quality-btn" onclick="selectQuality('480p')">480p</button>
+                        <button class="quality-btn" onclick="selectQuality('720p')">720p</button>
+                        <button class="quality-btn" onclick="selectQuality('1080p')">1080p</button>
+                    </div>
+                    <div class="download-links" id="downloadLinks">
+                        <!-- Download links will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <div class="comments-section">
+                    <h4>Comments</h4>
+                    <div class="comment-form">
+                        <input type="text" class="comment-input" id="commentInput" placeholder="Add a comment...">
+                        <button class="comment-submit" onclick="addComment()">Post</button>
+                    </div>
+                    <div class="comments-list" id="commentsList">
+                        <div class="no-comments">No comments yet. Be the first to comment!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let filmsData = [];
+        let currentFilm = null;
+        let currentCategory = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFilms();
+            renderFilms();
+        });
+
+        // Load films from localStorage
+        function loadFilms() {
+            const films = localStorage.getItem('cineverse_films');
+            if (films) {
+                filmsData = JSON.parse(films);
+            }
+        }
+
+        // Render films
+        function renderFilms() {
+            const grid = document.getElementById('filmsGrid');
+            
+            let filteredFilms = filmsData;
+            
+            // Filter by category
+            if (currentCategory !== 'all') {
+                filteredFilms = filmsData.filter(film => film.category === currentCategory);
+            }
+
+            if (filteredFilms.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-films">
+                        <h3>No films available</h3>
+                        <p>Admin hasn't added any films yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredFilms.map(film => `
+                <div class="film-card" onclick="openFilmModal('${film.id}')">
+                    <img class="film-poster" src="${film.poster}" alt="${film.title}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22%3E%3Crect fill=%22%231a1a2e%22 width=%22200%22 height=%22300%22/%3E%3Ctext fill=%22%23e94560%22 font-family=%22Arial%22 font-size=%2214%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22%3ENo Image%3C/text%3E%3C/svg%3E'">
+                    <div class="film-info">
+                        <div class="film-title">${film.title}</div>
+                        <div class="film-meta">
+                            <span class="film-category">${formatCategory(film.category)}</span>
+                            <div class="film-rating">
+                                <span>\u2605</span>
+                                <span>${film.rating || 'N/A'}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Format category for display
+        function formatCategory(category) {
+            const categories = {
+                'films': 'Films',
+                'tvseries': 'TV Series',
+                'anime': 'Anime',
+                'sinhala-dub': 'Sinhala Dub',
+                'cartoons': 'Cartoons',
+                'sinhala-sub': 'Sinhala Sub'
+            };
+            return categories[category] || category;
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderFilms();
+        }
+
+        // Search films
+        function searchFilms() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('filmsGrid');
+            
+            let filteredFilms = filmsData.filter(film => {
+                const matchesCategory = currentCategory === 'all' || film.category === currentCategory;
+                const matchesSearch = film.title.toLowerCase().includes(searchTerm) ||
+                                     (film.cast && film.cast.toLowerCase().includes(searchTerm));
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filteredFilms.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-films">
+                        <h3>No films found</h3>
+                        <p>Try a different search term or category.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredFilms.map(film => `
+                <div class="film-card" onclick="openFilmModal('${film.id}')">
+                    <img class="film-poster" src="${film.poster}" alt="${film.title}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22%3E%3Crect fill=%22%231a1a2e%22 width=%22200%22 height=%22300%22/%3E%3Ctext fill=%22%23e94560%22 font-family=%22Arial%22 font-size=%2214%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22%3ENo Image%3C/text%3E%3C/svg%3E'">
+                    <div class="film-info">
+                        <div class="film-title">${film.title}</div>
+                        <div class="film-meta">
+                            <span class="film-category">${formatCategory(film.category)}</span>
+                            <div class="film-rating">
+                                <span>\u2605</span>
+                                <span>${film.rating || 'N/A'}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open film modal
+        function openFilmModal(filmId) {
+            currentFilm = filmsData.find(film => film.id === filmId);
+            if (!currentFilm) return;
+
+            // Update modal content
+            document.getElementById('modalPoster').src = currentFilm.poster;
+            document.getElementById('modalTitle').textContent = currentFilm.title;
+            document.getElementById('modalYear').textContent = currentFilm.year || 'N/A';
+            document.getElementById('modalCategory').textContent = formatCategory(currentFilm.category);
+            document.getElementById('modalRating').textContent = currentFilm.rating || 'N/A';
+            document.getElementById('modalDescription').textContent = currentFilm.description || 'No description available.';
+            document.getElementById('modalCast').textContent = currentFilm.cast || 'Not available';
+
+            // IMDB link
+            const imdbContainer = document.getElementById('imdbLinkContainer');
+            if (currentFilm.imdbLink) {
+                imdbContainer.style.display = 'flex';
+                document.getElementById('modalIMDB').href = currentFilm.imdbLink;
+            } else {
+                imdbContainer.style.display = 'none';
+            }
+
+            // Cast container
+            const castContainer = document.getElementById('modalCastContainer');
+            if (currentFilm.cast) {
+                castContainer.style.display = 'block';
+            } else {
+                castContainer.style.display = 'none';
+            }
+
+            // Update quality buttons
+            updateQualityButtons();
+
+            // Load comments
+            loadComments();
+
+            // Show modal
+            document.getElementById('filmModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Update quality buttons based on available qualities
+        function updateQualityButtons() {
+            const qualities = ['360p', '480p', '720p', '1080p'];
+            const qualityButtons = document.getElementById('qualityButtons');
+            
+            qualityButtons.innerHTML = qualities.map(quality => {
+                const hasQuality = currentFilm.qualities && currentFilm.qualities[quality] && 
+                                  currentFilm.qualities[quality].length > 0;
+                return `
+                    <button class="quality-btn ${hasQuality ? '' : 'disabled'}" 
+                            onclick="selectQuality('${quality}')"
+                            ${hasQuality ? '' : 'disabled'}>
+                        ${quality}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Select quality and show download links
+        function selectQuality(quality) {
+            if (!currentFilm.qualities || !currentFilm.qualities[quality]) {
+                return;
+            }
+
+            const links = currentFilm.qualities[quality];
+            const downloadLinksDiv = document.getElementById('downloadLinks');
+
+            if (links.length === 0) {
+                downloadLinksDiv.innerHTML = '<p style="color: #888;">No download links available for this quality.</p>';
+            } else {
+                downloadLinksDiv.innerHTML = links.map(link => `
+                    <a href="${link.url}" target="_blank" class="download-link">
+                        <div class="download-link-type">
+                            <span>${link.type}</span>
+                        </div>
+                        <div class="download-link-arrow">\u2192</div>
+                    </a>
+                `).join('');
+            }
+
+            downloadLinksDiv.classList.add('active');
+
+            // Update active button
+            document.querySelectorAll('.quality-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('filmModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentFilm = null;
+        }
+
+        // Load comments for current film
+        function loadComments() {
+            const commentsList = document.getElementById('commentsList');
+            const comments = currentFilm.comments || [];
+
+            if (comments.length === 0) {
+                commentsList.innerHTML = '<div class="no-comments">No comments yet. Be the first to comment!</div>';
+                return;
+            }
+
+            commentsList.innerHTML = comments.map(comment => `
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span class="comment-author">${comment.author}</span>
+                        <span class="comment-date">${formatDate(comment.date)}</span>
+                    </div>
+                    <div class="comment-text">${comment.text}</div>
+                </div>
+            `).join('');
+        }
+
+        // Add comment
+        function addComment() {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+
+            if (!text) {
+                alert('Please enter a comment');
+                return;
+            }
+
+            const comment = {
+                author: 'Viewer', // In a real app, this would be the logged-in user
+                text: text,
+                date: new Date().toISOString()
+            };
+
+            // Add comment to film data
+            if (!currentFilm.comments) {
+                currentFilm.comments = [];
+            }
+            currentFilm.comments.push(comment);
+
+            // Update localStorage
+            const filmIndex = filmsData.findIndex(film => film.id === currentFilm.id);
+            if (filmIndex !== -1) {
+                filmsData[filmIndex] = currentFilm;
+                localStorage.setItem('cineverse_films', JSON.stringify(filmsData));
+            }
+
+            // Clear input and reload comments
+            input.value = '';
+            loadComments();
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        // Close modal on outside click
+        document.getElementById('filmModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchFilms();
+            }
+        });
+
+        // Refresh data periodically (in case admin adds new films)
+        setInterval(() => {
+            loadFilms();
+            renderFilms();
+        }, 30000); // Refresh every 30 seconds
+    </script>
+</body>
+</html>
